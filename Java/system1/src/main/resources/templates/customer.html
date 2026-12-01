@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PayTabs Bank - Customer</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header>
+    <h1>PayTabs Bank &mdash; Customer</h1>
+    <div class="who">
+        <span th:text="${username}">customer1</span>
+        <form th:action="@{/logout}" method="post"><button type="submit">Log out</button></form>
+    </div>
+</header>
+<main>
+    <div class="alert error" th:if="${error}" th:text="${error}"></div>
+    <div th:if="${flashMessage}" th:class="${flashOk} ? 'alert ok' : 'alert error'" th:text="${flashMessage}"></div>
+
+    <div class="card" th:if="${summary != null}">
+        <h2>My account</h2>
+        <div class="muted"><span th:text="${summary.cardHolder}">Card holder</span> &middot;
+            <span th:text="${summary.maskedCard}">4111********1111</span></div>
+        <div class="balance" th:text="${#numbers.formatDecimal(summary.balance, 1, 'COMMA', 2, 'POINT')}">0.00</div>
+        <div class="muted">Available balance</div>
+    </div>
+
+    <div class="card" th:if="${summary != null}">
+        <h2>Top up my card</h2>
+        <form th:action="@{/customer/topup}" method="post">
+            <div class="form-row">
+                <div>
+                    <label for="amount">Amount</label>
+                    <input id="amount" name="amount" type="number" step="0.01" min="0.01" required>
+                </div>
+                <div>
+                    <label for="pin">Card PIN</label>
+                    <input id="pin" name="pin" type="password" autocomplete="off" required>
+                </div>
+                <button type="submit">Top up</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card" th:if="${summary != null}">
+        <h2>My transactions</h2>
+        <table>
+            <thead>
+            <tr><th>ID</th><th>Time</th><th>Type</th><th>Amount</th><th>Status</th><th>Details</th><th>Balance after</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="t : ${summary.transactions}" th:class="${t.status == 'DECLINED'} ? 'declined' : ''">
+                <td th:text="${t.id}">1</td>
+                <td th:text="${t.timestamp}">2026-12-01 10:00:00</td>
+                <td th:text="${t.type}">topup</td>
+                <td th:text="${#numbers.formatDecimal(t.amount, 1, 'COMMA', 2, 'POINT')}">0.00</td>
+                <td><span th:class="${t.status == 'SUCCESS'} ? 'badge success' : 'badge declined'" th:text="${t.status}">SUCCESS</span></td>
+                <td th:text="${t.message}">Top-up successful</td>
+                <td th:text="${t.balanceAfter != null} ? ${#numbers.formatDecimal(t.balanceAfter, 1, 'COMMA', 2, 'POINT')} : '-'">-</td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(summary.transactions)}">
+                <td colspan="7" class="muted">No transactions yet.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,300 @@
+{
+  "info": {
+    "name": "Transaction Processing Engine",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Withdraw 200 (success)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/transaction",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "transaction"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cardNumber\": \"4123456789012345\",\n  \"pin\": \"1234\",\n  \"type\": \"withdraw\",\n  \"amount\": 200\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Top-up 500 (success)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/transaction",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "transaction"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cardNumber\": \"4123456789012345\",\n  \"pin\": \"1234\",\n  \"type\": \"topup\",\n  \"amount\": 500\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Invalid PIN",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/transaction",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "transaction"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cardNumber\": \"4123456789012345\",\n  \"pin\": \"9999\",\n  \"type\": \"withdraw\",\n  \"amount\": 200\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Invalid card",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/transaction",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "transaction"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cardNumber\": \"4000000000000000\",\n  \"pin\": \"1234\",\n  \"type\": \"withdraw\",\n  \"amount\": 200\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Insufficient balance",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/transaction",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "transaction"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cardNumber\": \"4999888877776666\",\n  \"pin\": \"4321\",\n  \"type\": \"withdraw\",\n  \"amount\": 100\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Blocked card",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/transaction",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "transaction"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cardNumber\": \"4555666677778888\",\n  \"pin\": \"1111\",\n  \"type\": \"withdraw\",\n  \"amount\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Invalid amount",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/transaction",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "transaction"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cardNumber\": \"4123456789012345\",\n  \"pin\": \"1234\",\n  \"type\": \"withdraw\",\n  \"amount\": 0\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Invalid type",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/transaction",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "transaction"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cardNumber\": \"4123456789012345\",\n  \"pin\": \"1234\",\n  \"type\": \"refund\",\n  \"amount\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Get balance",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/card/balance/4123456789012345",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "card",
+            "balance",
+            "4123456789012345"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get transaction history",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/card/transactions/4123456789012345",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "card",
+            "transactions",
+            "4123456789012345"
+          ]
+        }
+      }
+    }
+  ]
+}
