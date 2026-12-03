@@ -1,8 +1,107 @@
 <!doctype html>
-<html>
-<head><title>Infra DevOps Assessment</title></head>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infra DevOps Assessment</title>
+<style>
+:root{--bg:#f3f6fa;--card:#fff;--ink:#0f2238;--mute:#5b6b7d;--line:#dde4ec;--hero:#0b2340;--hero-ink:#fff;--accent:#14808a;--ok:#12794a;--okbg:#e3f5ec}
+@media (prefers-color-scheme:dark){:root{--bg:#0a1626;--card:#10233a;--ink:#e8eef5;--mute:#9bacbf;--line:#1f3550;--hero:#071426;--accent:#35b6c2;--ok:#4fd18b;--okbg:#12362a}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{background:var(--hero);color:var(--hero-ink)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+nav b{font-size:1.05rem}
+nav a{color:#c9d6e4;text-decoration:none;margin-left:20px;font-size:.95rem}
+nav a:hover{color:#fff}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center;padding:56px 0 84px}
+h1{font-size:2.6rem;line-height:1.1;margin:0 0 10px}
+.sub{color:#7fd6de;font-size:1.2rem;margin:0 0 14px}
+.hero p{color:#b9c8d9;margin:0 0 22px}
+.btn{display:inline-block;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:600;margin-right:10px}
+.b1{background:var(--accent);color:#fff}.b2{border:1px solid #3b5675;color:#fff}
+pre{margin:0;background:#07162a;color:#d6e2ef;border:1px solid #1f3550;border-radius:12px;padding:18px;font:13.5px/1.7 ui-monospace,Consolas,monospace;overflow-x:auto}
+.g{color:#6fe0a5}.c{color:#6f87a3}
+.status{margin-top:-46px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.top h2{margin:0;font-size:1.1rem}
+.tag{font-size:.8rem;background:#fdf0cf;color:#7a5200;border-radius:99px;padding:4px 12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cell{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.cell small{color:var(--mute);display:block}
+.cell strong{color:var(--ok)}
+section{padding:46px 0 0}
+section h2{font-size:1.5rem;margin:0 0 6px}
+section>.wrap>p{color:var(--mute);margin:0 0 20px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h3{margin:0 0 6px;font-size:1.02rem}
+.card p{margin:0;color:var(--mute);font-size:.93rem}
+.n{display:inline-block;background:var(--okbg);color:var(--ok);font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px;font-size:.85rem}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+td{padding:11px 16px;border-bottom:1px solid var(--line)}tr:last-child td{border:0}
+td:first-child{color:var(--mute);width:38%}
+.scroll{overflow-x:auto}
+footer{padding:40px 0 48px;color:var(--mute);font-size:.88rem;text-align:center}
+@media(max-width:820px){.hero,.cards{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}h1{font-size:2rem}nav a{margin-left:12px}}
+</style>
+</head>
 <body>
-  <h1>Infra &amp; DevOps Assessment</h1>
-  <p>Nginx is serving the custom website on server01.</p>
+<header>
+<div class="wrap">
+<nav><b>Infra &amp; DevOps · server01</b><div><a href="#overview">Overview</a><a href="#requirements">Requirements</a><a href="#stack">Stack</a></div></nav>
+<div class="hero" id="overview">
+<div>
+<h1>Infra &amp; DevOps Assessment</h1>
+<p class="sub">Linux Server &amp; DevOps Environment</p>
+<p>A small production-style deployment on Ubuntu Server 26.04.1 LTS, served by Nginx at server01.test. It covers server hardening, web hosting, monitoring, troubleshooting, automation and Docker.</p>
+<a class="btn b1" href="#requirements">View requirements</a><a class="btn b2" href="#stack">Technology stack</a>
+</div>
+<pre><span class="c"># Verify the stack</span>
+$ systemctl is-active nginx
+<span class="g">active</span>
+$ sudo ufw status
+<span class="g">Status: active</span>
+$ curl -I http://server01.test
+<span class="g">HTTP/1.1 200 OK</span></pre>
+</div>
+</div>
+</header>
+
+<main class="wrap">
+<div class="status">
+<div class="top"><h2>Environment status</h2><span class="tag">Illustrative: static labels, not live data</span></div>
+<div class="grid">
+<div class="cell"><small>Ubuntu Server</small><strong>● Running</strong></div>
+<div class="cell"><small>Nginx</small><strong>● Active</strong></div>
+<div class="cell"><small>SSH (key-only)</small><strong>● Enabled</strong></div>
+<div class="cell"><small>Firewall (UFW)</small><strong>● Active</strong></div>
+</div>
+</div>
+
+<section id="requirements"><div class="wrap" style="padding:0">
+<h2>What was built</h2><p>One section per requirement in the assessment.</p>
+<div class="cards">
+<div class="card"><h3><span class="n">1</span>Setup &amp; hardening</h3><p>adminuser and appuser, SSH keys, password policy, sudo, root SSH login disabled, UFW allowing only 22, 80 and 443.</p></div>
+<div class="card"><h3><span class="n">2</span>Web hosting</h3><p>Nginx serving this page at server01.test, with dedicated access and error logs.</p></div>
+<div class="card"><h3><span class="n">3</span>Monitoring</h3><p>Node Exporter, Prometheus and Grafana, with nginx, ssh and rsyslog tracked and four alert rules.</p></div>
+<div class="card"><h3><span class="n">4</span>Troubleshooting</h3><p>Website-down scenario investigated with ping, curl, ss, systemctl and journalctl, then resolved.</p></div>
+<div class="card"><h3><span class="n">5</span>Automation</h3><p>healthcheck.sh reports hostname, uptime, CPU, memory, disk, Nginx status and top processes.</p></div>
+<div class="card"><h3><span class="n">6 · 7</span>Docs &amp; Docker</h3><p>Infrastructure documentation, plus an Nginx container published on host port 8080.</p></div>
+</div></div></section>
+
+<section id="stack"><div class="wrap" style="padding:0">
+<h2>Technology stack</h2><p>Versions as installed on server01.</p>
+<div class="scroll"><table>
+<tr><td>Hostname / IP</td><td>server01 · 192.168.1.13</td></tr>
+<tr><td>Operating system</td><td>Ubuntu Server 26.04.1 LTS (VirtualBox, bridged network)</td></tr>
+<tr><td>Web server</td><td>Nginx 1.28.3</td></tr>
+<tr><td>Monitoring</td><td>Node Exporter 1.10.2 · Prometheus 2.53.5 · Grafana 13.3.2</td></tr>
+<tr><td>Containers</td><td>Docker 29.1.3</td></tr>
+</table></div>
+</div></section>
+</main>
+<footer>PayTabs Internship 2027 · Infra &amp; DevOps Assessment · Served by Nginx on server01</footer>
 </body>
 </html>
